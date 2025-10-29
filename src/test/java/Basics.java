@@ -124,4 +124,392 @@ public class Basics {
         driver.quit();
 
     }
+    @Test
+    public void relativelocator () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
+        WebElement username = driver.findElement(By.id("username"));
+        username.sendKeys("maram");
+        WebElement passwordfiled =
+                driver.findElement(with(By.tagName("button")).below(username));
+        passwordfiled.sendKeys("mypass");
+
+
+        Thread.sleep(2000);
+        driver.quit();
+    }
+    @Test
+    public void relativelocator_2 () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
+        WebElement password = driver.findElement(By.id("password"));
+        WebElement username =
+                driver.findElement(with(By.tagName("input")).above(password));
+        username.sendKeys("abovepass");
+
+
+        Thread.sleep(2000);
+        driver.quit();
+    }
+    @Test
+    public void screenshot () throws InterruptedException,IOException {
+            driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
+        Thread.sleep(5000);
+        File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+
+        FileUtils.copyFile(src, new File("Screenshots/homePage.png"));
+
+        Thread.sleep(5000);
+         driver.quit();
+
+
+    }
+    @Test
+    public void radiobutton () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/samplepagetest/");
+        Thread.sleep(2000);
+        WebElement graduate = driver.findElement(By.xpath("(//input[contains(@class,'radio ')])[1]"));
+        graduate.click();
+        WebElement functionaltesting = driver.findElement(By.xpath("(//input[contains(@class,'checkbox-multiple ')])[1]"));
+        if (!functionaltesting.isSelected()) {
+            functionaltesting.click();
+        }
+        Thread.sleep(2000);
+        driver.quit();
+
+
+    }
+    @Test
+    public void dropdown () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/demo-site/select-dropdown-menu/");
+        Thread.sleep(2000);
+        WebElement country = driver.findElement(By.tagName("select"));
+        Select select = new Select(country);
+        country.sendKeys("Albania");
+        List<WebElement> options = select.getOptions();
+        System.out.printf("Total options: "+options.size());
+        Thread.sleep(2000);
+        driver.quit();
+    }
+    @Test
+    public void Alert () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/samplepagetest/#contact-form-2599");
+        Thread.sleep(2000);
+        WebElement alertbutton = driver.findElement(By.xpath("//button[text()='Alert Box : Click Here']"));
+        alertbutton.click();
+        Thread.sleep(2000);
+        Alert confirmationalert = driver.switchTo().alert();
+        System.out.printf("alertvalue"+ confirmationalert.getText());
+        confirmationalert.accept();
+        Thread.sleep(2000);
+        driver.quit();
+    }@Test
+    public void dissmissalert () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/samplepagetest/#contact-form-2599");
+        Thread.sleep(2000);
+        WebElement alertbutton = driver.findElement(By.xpath("//button[text()='Alert Box : Click Here']"));
+        alertbutton.click();
+        Thread.sleep(2000);
+        Alert confirmationalert = driver.switchTo().alert();
+        confirmationalert.dismiss();
+        Thread.sleep(2000);
+        driver.quit();
+    }
+    @Test
+    public void IFrame () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/demo-site/frames-and-windows/");
+        Thread.sleep(2000);
+        driver.switchTo().frame("frame1");
+        WebElement logo = driver.findElement(By.xpath("//img[@class=' ls-is-cached lazyloaded']"));
+        logo.click();
+        driver.switchTo().defaultContent();
+        Thread.sleep(2000);
+        driver.quit();
+    }
+    @Test
+    public void MouseHover () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/demo-site/frames-and-windows/");
+        Thread.sleep(2000);
+        WebElement freebooks = driver.findElement(By.xpath("(//a[@class='no_border'])[1]"));
+        Actions actions = new Actions(driver);
+        actions.moveToElement(freebooks).perform();
+        Thread.sleep(2000);
+        driver.quit();
+    }
+    @Test
+    public void dragAndDrop () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/demo-site/draganddrop/");
+        Thread.sleep(2000);
+        WebElement iframeElement = driver.findElement(By.className("demo-frame"));
+        driver.switchTo().frame(iframeElement);
+        WebElement source = driver.findElement(By.xpath("//img[@alt='Planning the ascent']"));
+        WebElement target = driver.findElement(By.id("trash"));
+        Actions actions = new Actions(driver);
+        actions.dragAndDrop(source,target).perform();
+        Thread.sleep(3000);
+        driver.quit();
+    }
+    @Test
+    public void doubleClick () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
+        Thread.sleep(2000);
+        WebElement doubleclickbutton = driver.findElement(By.id("username"));
+        Actions actions = new Actions(driver);
+        actions.doubleClick(doubleclickbutton).perform();
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void rightClick () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
+        Thread.sleep(2000);
+        WebElement rightclickbutton = driver.findElement(By.id("username"));
+        Actions actions = new Actions(driver);
+        actions.contextClick(rightclickbutton).perform();
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void keyboardevent () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
+        Thread.sleep(2000);
+        driver.findElement(By.id("username")).sendKeys("maram");
+        WebElement loginbutton = driver.findElement(By.tagName("button"));
+        Actions actions = new Actions(driver);
+        actions.doubleClick(loginbutton).perform();
+        Thread.sleep(5000);
+        driver.quit();
+
+    }
+    @Test
+    public void keyboardevent2 () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
+        Thread.sleep(2000);
+        driver.findElement(By.id("username")).sendKeys("maram");
+        driver.findElement(By.id("password")).sendKeys("maram password");
+        Actions actions = new Actions(driver);
+        actions.keyDown(Keys.TAB).perform();
+        Thread.sleep(2000);
+        actions.keyUp(Keys.TAB).perform();
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void Opennewtap () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/demo-site/frames-and-windows/");
+        Thread.sleep(2000);
+        String parentwindow = driver.getWindowHandle();
+        driver.switchTo().newWindow(WindowType.TAB);
+        driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
+        Thread.sleep(2000);
+        driver.switchTo().window(parentwindow);
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void fileupload () throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/samplepagetest/");
+        Thread.sleep(2000);
+        WebElement fileupload =driver.findElement(By.name("file-553"));
+        fileupload.sendKeys("C:/Users/user/Downloads/Screenshot (71).png");
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void elementscreenshot () throws InterruptedException, IOException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com");
+        Thread.sleep(2000);
+        WebElement logo =driver.findElement(By.id("logo"));
+        File src = logo.getScreenshotAs(OutputType.FILE);
+        FileUtils.copyFile(src, new File("Screenshots/logo.png"));
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void hardassertion () throws InterruptedException, IOException {
+        driver.manage().window().maximize();
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+        Thread.sleep(2000);
+        String logo = driver.findElement(By.className("app_logo")).getText();
+        Assert.assertEquals(logo, "Swag Labs");
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void Hardasserttrue () throws InterruptedException, IOException {
+        driver.manage().window().maximize();
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+        Thread.sleep(2000);
+        String logo = driver.findElement(By.className("app_logo")).getText();
+        Assert.assertTrue(logo.contains("Swag"), "Swag Labs");
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void Hardassertfalse () throws InterruptedException, IOException {
+        driver.manage().window().maximize();
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+        Thread.sleep(2000);
+        String logo = driver.findElement(By.className("app_logo")).getText();
+        Assert.assertFalse(logo.contains(" no Swag"), "Swag Labs");
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void Hardassertnull () throws InterruptedException, IOException {
+        driver.manage().window().maximize();
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+        Thread.sleep(2000);
+        String logo = driver.findElement(By.className("app_logo")).getText();
+        Assert.assertNull(logo, "Swag Labs");
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+    @Test
+    public void Hardassertnotnull () throws InterruptedException, IOException {
+        driver.manage().window().maximize();
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+        Thread.sleep(2000);
+        String logo = driver.findElement(By.className("app_logo")).getText();
+        Assert.assertNotNull(logo, "Swag Labs");
+        Thread.sleep(2000);
+        driver.quit();
+
+    }
+
+
+    @Test
+    public void selectMultipleItemsSimplified() throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/demo-site/select-elements/");
+        Thread.sleep(2000);
+
+        WebElement multipleSelectionTab = driver.findElement(By.id("Multiple Selection"));
+        multipleSelectionTab.click();
+        Thread.sleep(2000);
+
+        WebElement frame = driver.findElement(By.xpath("//iframe[contains(@src, 'selectable/default.html')]"));
+        driver.switchTo().frame(frame);
+
+        List<WebElement> items = driver.findElements(By.cssSelector("#selectable li"));
+
+        Actions actions = new Actions(driver);
+        actions.keyDown(Keys.CONTROL);
+
+        for (WebElement item : items) {
+            ((org.openqa.selenium.JavascriptExecutor) driver)
+                    .executeScript("arguments[0].scrollIntoView(true);", item);
+            Thread.sleep(500);
+            actions.click(item).build().perform();
+        }
+
+        actions.keyUp(Keys.CONTROL).perform();
+        Thread.sleep(2000);
+
+        driver.switchTo().defaultContent();
+    }
+    @Test
+    public void selectMultipleItemsReliable() throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/demo-site/select-elements/");
+        Thread.sleep(2000);
+
+        WebElement multipleSelectionTab = driver.findElement(By.id("Multiple Selection"));
+        multipleSelectionTab.click();
+        Thread.sleep(2000);
+
+        WebElement frame = driver.findElement(By.xpath("//iframe[contains(@src, 'selectable/default.html')]"));
+        driver.switchTo().frame(frame);
+
+        List<WebElement> items = driver.findElements(By.cssSelector("#selectable li"));
+
+        for (int i = 0; i < 3; i++) {
+            WebElement item = items.get(i);
+            item.click();
+            Thread.sleep(500);
+        }
+
+        driver.switchTo().defaultContent();
+    }
+
+    @Test
+    public void selectMultipleItems() throws InterruptedException {
+        driver.manage().window().maximize();
+        driver.get("https://www.globalsqa.com/demo-site/select-elements/");
+        Thread.sleep(2000);
+
+
+        WebElement multipleSelectionTab = driver.findElement(By.id("Multiple Selection"));
+        multipleSelectionTab.click();
+        Thread.sleep(2000);
+
+
+        WebElement frame = driver.findElement(By.xpath("//iframe[contains(@src, 'selectable/default.html')]"));
+        driver.switchTo().frame(frame);
+
+
+        List<WebElement> items = driver.findElements(By.cssSelector("#selectable li"));
+
+        Actions actions = new Actions(driver);
+        actions.keyDown(Keys.CONTROL).perform();
+
+        for (int i = 1; i < 3; i++) {
+            WebElement item = items.get(i);
+            ((org.openqa.selenium.JavascriptExecutor) driver)
+                    .executeScript("arguments[0].scrollIntoView(true);", item);
+            Thread.sleep(700);
+            actions.click(item).perform();
+        }
+
+        actions.keyUp(Keys.CONTROL).perform();
+        Thread.sleep(3000);
+
+        driver.switchTo().defaultContent();
+
+    }
     }
