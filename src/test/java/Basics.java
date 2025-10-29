@@ -1,12 +1,20 @@
+import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static java.util.concurrent.TimeUnit.SECONDS;
+import static org.openqa.selenium.support.locators.RelativeLocator.with;
 //import static java.util.concurrent.TimeUnit.SECONDS;
 
 public class Basics {
@@ -152,7 +160,7 @@ public class Basics {
         driver.quit();
     }
     @Test
-    public void screenshot () throws InterruptedException,IOException {
+    public void screenshot () throws InterruptedException, IOException {
             driver.manage().window().maximize();
         driver.get("https://www.globalsqa.com/angularJs-protractor/registration-login-example/#/login");
         Thread.sleep(5000);
