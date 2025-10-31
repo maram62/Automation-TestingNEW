@@ -1,15 +1,18 @@
 import org.apache.commons.io.FileUtils;
+import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -520,4 +523,126 @@ public class Basics {
         driver.switchTo().defaultContent();
 
     }
+    @Test
+    public void softAssertionsExample() {
+        // Navigate to the test page
+        driver.get("https://www.saucedemo.com/");
+
+        // Test 1: Verify page title
+        String actualTitle = driver.getTitle();
+       SoftAssert softAssert = new SoftAssert();
+        softAssert.assertTrue(actualTitle.contains("Swag Labs"),
+                "Page title should contain 'Swag Labs'");
+
+        // Test 2: Login with valid credentials
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+
+        // Test 3: Verify login was successful
+        String currentUrl = driver.getCurrentUrl();
+        softAssert.assertTrue(currentUrl.contains("inventory.html"),
+                "After login, should be redirected to inventory page");
+
+        // Test 4: Verify logo text
+        String logoText = driver.findElement(By.className("app_logo")).getText();
+        softAssert.assertEquals(logoText, "Swag Labs",
+                "Logo text should be 'Swag Labs'");
+
+        // Test 5: Verify shopping cart is present
+        boolean isCartDisplayed = driver.findElement(By.className("shopping_cart_link")).isDisplayed();
+        softAssert.assertTrue(isCartDisplayed,
+                "Shopping cart should be displayed after login");
+
+        // Test 6: Verify there are products displayed
+        int productCount = driver.findElements(By.className("inventory_item")).size();
+        softAssert.assertTrue(productCount > 0,
+                "There should be products displayed on the page");
+
+        // Test 7: Click on first product and verify details page
+        driver.findElement(By.xpath("(//div[@class='inventory_item_name '])[1]")).click();
+        String productTitle = driver.findElement(By.className("inventory_details_name")).getText();
+        softAssert.assertNotNull(productTitle,
+                "Product title should be displayed on details page");
+
+        // This will report all assertion failures at the end
+        softAssert.assertAll("Test completed with the following failures:");
     }
+       @Test
+       public void findelements() throws InterruptedException {
+           driver.get("https://www.saucedemo.com/");
+           Thread.sleep(2000);
+           driver.manage().window().maximize();
+           Thread.sleep(2000);
+           driver.findElement(By.id("user-name")).sendKeys("standard_user");
+           driver.findElement(By.id("password")).sendKeys("secret_sauce");
+           driver.findElement(By.id("login-button")).click();
+           Thread.sleep(2000);
+           List<WebElement> produst = driver.findElements(By.className("inventory_item_name"));
+           produst.get(0).click();
+           System.out.println("عدد العناصر هو: " + produst.size());
+           Thread.sleep(2000);
+
+
+       }
+    @Test
+    public void implicitlyWait() throws InterruptedException {
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+        driver.manage().window().maximize();
+        Thread.sleep(2000);
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+        Thread.sleep(2000);
+        List<WebElement> produst = driver.findElements(By.className("inventory_item_name"));
+        produst.get(0).click();
+        System.out.println("عدد العناصر هو: " + produst.size());
+        Thread.sleep(2000);
+
+
+    }
+    @Test
+    public void ExplicitWait() throws InterruptedException {
+        driver.get("https://www.saucedemo.com/");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("login-button")));
+        driver.manage().window().maximize();
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+        Thread.sleep(2000);
+        List<WebElement> produst = driver.findElements(By.className("inventory_item_name"));
+        produst.get(0).click();
+        System.out.println("عدد العناصر هو: " + produst.size());
+        Thread.sleep(2000);
+
+
+    } @Test
+    public void FluentWait() throws InterruptedException {
+        driver.get("https://www.saucedemo.com/");
+        Wait<WebDriver> wait = new FluentWait<>(driver)
+                .withTimeout(Duration.ofSeconds(20))           // أقصى وقت انتظار
+                .pollingEvery(Duration.ofSeconds(2))           // كل كم ثانية يعيد المحاولة
+                .ignoring(NoSuchElementException.class);        // يتجاهل هالخطأ
+        WebElement element = wait.until(driver -> driver.findElement(By.id("login-button")));
+        driver.manage().window().maximize();
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+        Thread.sleep(2000);
+        List<WebElement> produst = driver.findElements(By.className("inventory_item_name"));
+        produst.get(0).click();
+        System.out.println("عدد العناصر هو: " + produst.size());
+        Thread.sleep(2000);
+
+
+    }
+
+
+
+
+
+       }
+
